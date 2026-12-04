@@ -143,16 +143,20 @@ export const generateCSS = (rules: MagicTagRule[], theme: IconTheme = "blueprint
           visibility: visible;
           cursor: pointer;
         }
-        .rs-light ${tagSelector}::before {
-          color: ${lightThemeColor};
-        }
-        .rs-dark ${tagSelector}::before {
-          color: ${darkThemeColor};
-        }
         @media (prefers-color-scheme: dark) {
           ${tagSelector}::before {
             color: ${darkThemeColor};
           }
+        }
+        /* A forced mode beats the system's: Roam Studio sets bp3-light or
+           bp3-dark on <html>, the original Roam Studio rs-light or rs-dark. */
+        .bp3-light ${tagSelector}::before,
+        .rs-light ${tagSelector}::before {
+          color: ${lightThemeColor};
+        }
+        .bp3-dark ${tagSelector}::before,
+        .rs-dark ${tagSelector}::before {
+          color: ${darkThemeColor};
         }
       `;
     })
